@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise</title>
+
+<style>
+body {
+    background-color: #ffe5ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+}
+
+h2 { color: #ff4d6d; margin-bottom: 20px; font-size: 1.3rem; }
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 25px;
+    border: 2px solid #ff4d6d;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    position: fixed;
+    transition: 0.1s;
+    z-index: 999;
+}
+
+.hidden { display: none; }
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: #ff4d6d;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* Love Pop Animation */
+#loveText {
+    font-size: 1.8rem;
+    margin-top: 20px;
+    color: #ff4d6d;
+    animation: popLove 1s ease forwards;
+    opacity: 0;
+}
+
+@keyframes popLove {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.valentine-img {
+    width: 110px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="q1">
+    <h2>1. When we meet for the first time??</h2>
+    <div class="options">
+        <button onclick="nextStep('q1', 'q2')">15th July 2024</button>
+        <button onclick="wrong()">1st July 2024</button>
+        <button onclick="wrong()">15th August 2024</button>
+    </div>
+</div>
+
+<div id="q2" class="hidden">
+    <h2>2. Where we meet for the first time outside?</h2>
+    <div class="options">
+        <button onclick="wrong()">The Cinema</button>
+        <button onclick="nextStep('q2', 'q3')">Dmart</button>
+        <button onclick="wrong()">The Cafe</button>
+    </div>
+</div>
+
+<div id="q3" class="hidden">
+    <h2>3. Where we kissed for the first time?</h2>
+    <div class="options">
+        <button onclick="nextStep('q3', 'final')">Park</button>
+        <button onclick="wrong()">In the Car</button>
+        <button onclick="wrong()">At Home</button>
+    </div>
+</div>
+
+<div id="final" class="hidden">
+    <h2 style="font-size: 1.8rem;">Will you be my Valentine? ❤️</h2>
+    <div style="height: 100px; padding-top: 20px;">
+        <button onclick="celebrate()" style="background: #ff4d6d; color: white; width: 100px;">YES!</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" style="width: 100px;">No</button>
+    </div>
+</div>
+
+<div id="success" class="hidden">
+    <h1 style="color: #ff4d6d;">🎉 I KNEW IT! ❤️</h1>
+
+    <p id="typingText" style="font-size:1.1rem; margin-top:15px;"></p>
+
+    <!-- Cute Valentine Images -->
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:20px; flex-wrap:wrap;">
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7" class="valentine-img">
+        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2" class="valentine-img">
+        <img src="https://images.unsplash.com/photo-1504198458649-3128b932f49b" class="valentine-img">
+    </div>
+
+    <h2 id="loveText"></h2>
+</div>
+
+</div>
+
+<script>
+function nextStep(current, next) {
+    document.getElementById(current).classList.add('hidden');
+    document.getElementById(next).classList.remove('hidden');
+}
+
+function wrong() {
+    alert("Wrong! ❌ Think harder... I know you know this! 😘");
+}
+
+function moveButton() {
+    const btn = document.getElementById('noBtn');
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+}
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+}
+
+setInterval(createHeart, 500);
+
+/* Typing Effect */
+const message = "Happy Valentine's Day, Abhishek 💙 Every moment with you is my favorite memory.";
+let index = 0;
+
+function typeEffect() {
+    if (index < message.length) {
+        document.getElementById("typingText").innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeEffect, 50);
+    }
+}
+
+function showLove() {
+    const love = document.getElementById("loveText");
+    love.innerHTML = "I LOVE YOU, ABHISHEK 💖";
+    love.style.opacity = 1;
+}
+
+function celebrate() {
+    document.getElementById('final').classList.add('hidden');
+    document.getElementById('success').classList.remove('hidden');
+    document.getElementById('noBtn').style.display = 'none';
+    document.body.style.backgroundColor = '#ff8fa3';
+
+    typeEffect();
+    setTimeout(showLove, 4000);
+}
+</script>
+
+</body>
+</html>
